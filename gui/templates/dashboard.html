@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-OS Monitoring Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 AI-Controlled OS - Monitoring Dashboard</h1>
+            <div class="status-indicator">
+                <span class="status-dot"></span>
+                <span id="connection-status">Connecting...</span>
+            </div>
+        </header>
+
+        <div class="grid">
+            <!-- Goal Queue -->
+            <div class="card">
+                <h2>📋 Goal Queue</h2>
+                <div id="goal-queue">
+                    <p class="loading">Loading...</p>
+                </div>
+                <div class="add-goal-form">
+                    <input type="text" id="new-goal" placeholder="Enter new goal...">
+                    <input type="number" id="goal-priority" placeholder="Priority" value="5" min="1" max="10">
+                    <button onclick="addGoal()">Add Goal</button>
+                </div>
+            </div>
+
+            <!-- Recent Memory -->
+            <div class="card">
+                <h2>🧠 Recent Memory</h2>
+                <div id="recent-memory">
+                    <p class="loading">Loading...</p>
+                </div>
+            </div>
+
+            <!-- Audit Log -->
+            <div class="card full-width">
+                <h2>📝 Audit Log</h2>
+                <div id="audit-log">
+                    <p class="loading">Loading...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

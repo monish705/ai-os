@@ -1,0 +1,9 @@
+{
+    "pending": [
+        {
+            "goal": "Create a robust system monitoring service. 1) Create a directory 'sys_mon'. 2) Inside it, create a virtual environment and install 'flask' and 'psutil'. 3) Write a 'server.py' that runs on port 8095 and has an endpoint '/' that returns the current CPU usage and available memory as JSON. 4) Start this server in the background so it keeps running. 5) Verify it works by making a curl request to localhost:8095 and saving the output to 'verification.json'.",
+            "priority": 1
+        }
+    ],
+    "completed": []
+}

@@ -1,0 +1,48 @@
+# Autonomy tiers for different action types
+autonomy:
+  tier_autonomous: # Just do it, no confirmation
+    - file_read
+    - command_run_readonly
+    - web_browse
+    - web_search
+    - screenshot
+    - clipboard_read
+
+  tier_confirm: # Ask user before doing
+    - file_write
+    - file_delete
+    - package_install
+    - command_run # Any non-readonly command
+    - config_modify
+    - service_start
+    - service_stop
+
+  tier_human_loop: # Always needs explicit approval
+    - email_send
+    - payment_execute
+    - file_share_external
+    - ssh_connect_external
+    - system_reboot
+    - user_create
+
+# Blocked paths — AI can never touch these
+blocked_paths:
+  - /etc/shadow
+  - /root/.ssh
+  - /boot
+  - /sys
+  - /proc
+
+# Blocked commands — never run these
+blocked_commands:
+  - "rm -rf /"
+  - "mkfs"
+  - "dd if=/dev/random"
+  - "shutdown"
+  - "reboot"
+
+# Network restrictions per container
+network:
+  workspace: internal_only
+  browser: internet_allowed
+  system_bridge: host_only
